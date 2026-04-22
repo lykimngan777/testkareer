@@ -1,0 +1,2242 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trắc Nghiệm Định Hướng Nghề Nghiệp</title>
+  <meta name="description"
+    content="Khám phá định hướng nghề nghiệp phù hợp với bản thân qua 35 câu hỏi trắc nghiệm khoa học.">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --font-main: 'Inter', sans-serif;
+      --font-heading: 'Instrument Sans', sans-serif;
+      --bg-color: #f2f2f2;
+      --bg-white: #ffffff;
+      --text-black: #111111;
+      --text-muted: #8c9aaf;
+      --text-secondary: #555555;
+      --border-color: #e0e0e0;
+      --accent: #000000;
+      --accent-hover: #333333;
+      --highlight: #242224;
+      --shadow-sm: 0 4px 15px rgba(0,0,0,0.04);
+      --shadow-md: 0 8px 30px rgba(0,0,0,0.06);
+      --shadow-lg: 0 12px 40px rgba(0,0,0,0.08);
+      --radius-sm: 8px;
+      --radius-md: 16px;
+      --radius-full: 999px;
+      --transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+
+      /* Legacy vars mapped for compat */
+      --primary-yellow: #f0f0f0;
+      --primary-pink: #111111;
+      --primary-mint: #e8e8e8;
+      --border-width: 1px;
+      --card-shadow: var(--shadow-md);
+      --accent-light: #f5f5f5;
+      --bg: var(--bg-white);
+      --ink: var(--text-black);
+      --ink2: var(--text-muted);
+      --ink3: var(--text-muted);
+      --line: var(--border-color);
+      --success: #4caf50;
+      --warn: #f0f0f0;
+      --danger: #e53935;
+      --ease: var(--transition);
+      --ease-spring: var(--transition);
+      --radius: 12px;
+      --radius-sm: 8px;
+      --dur: 0.3s;
+    }
+
+    /* ─── HEADER / LOGO ─── */
+    .main-header {
+      position: fixed;
+      top: 1.5rem;
+      left: 2rem;
+      z-index: 1000;
+    }
+
+    .main-logo {
+      height: 64px;
+      width: auto;
+      display: block;
+      filter: drop-shadow(0 2px 8px rgba(0,0,0,0.08));
+      transition: transform 0.3s ease;
+    }
+
+    .main-logo:hover {
+      transform: scale(1.05);
+    }
+
+    @media (max-width: 768px) {
+      .main-header { top: 1rem; left: 1rem; }
+      .main-logo { height: 48px; }
+    }
+
+    body {
+      font-family: var(--font-main);
+      background: var(--bg-color);
+      color: var(--text-black);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      padding: 20px;
+    }
+
+    /* Layout */
+    .quiz-container {
+      max-width: 720px;
+      margin: 40px auto;
+      width: 100%;
+      flex-grow: 1;
+      display: flex;
+      align-items: center;
+    }
+
+    .card {
+      background: var(--bg-white);
+      border: var(--border-width) solid var(--text-black);
+      border-radius: 20px;
+      padding: 3rem;
+      box-shadow: var(--card-shadow);
+      position: relative;
+      width: 100%;
+    }
+
+    /* Progress - Fixed at top */
+    .progress-shell {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%;
+      height: 4px;
+      background: var(--border-color);
+      z-index: 9999;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--accent);
+      width: 0%;
+      transition: width 0.4s ease;
+    }
+
+    /* Question Styles */
+    .question-header {
+      margin-bottom: 32px;
+    }
+
+    .question-number {
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+      display: inline-block;
+      background: var(--bg-color);
+      padding: 0.25rem 0.8rem;
+      border-radius: var(--radius-full);
+    }
+
+    .question-text {
+      font-family: var(--font-heading);
+      font-size: 1.7rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.25;
+      color: var(--text-black);
+      margin-top: 0.8rem;
+    }
+
+    /* Choices */
+    .choices-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .choice-btn {
+      width: 100%;
+      padding: 1rem 1.5rem;
+      background: var(--bg-white);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      text-align: left;
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .choice-btn:hover {
+      border-color: var(--accent);
+      color: var(--text-black);
+      background: var(--bg-white);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .choice-btn.selected {
+      background: var(--accent);
+      color: white;
+      border-color: var(--accent);
+    }
+
+    .choice-icon {
+      width: 28px; height: 28px;
+      background: var(--accent);
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.82rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    /* Footer */
+    .quiz-footer {
+      margin-top: 40px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 2rem;
+    }
+
+    .btn {
+      padding: 0.8rem 2rem;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: var(--transition);
+      border: var(--border-width) solid var(--text-black);
+      text-transform: uppercase;
+    }
+
+    .btn-outline {
+      background: var(--bg-white);
+      color: var(--text-black);
+      box-shadow: 4px 4px 0px 0px rgba(0, 0, 0, 1);
+    }
+
+    .btn-outline:hover:not(:disabled) {
+      background: var(--primary-mint);
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0px 0px rgba(0, 0, 0, 1);
+    }
+
+    .btn-outline:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      box-shadow: none;
+      transform: none;
+    }
+
+    /* Results */
+    #resultScreen {
+      display: none;
+    }
+
+    .result-header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .result-header h2 {
+      font-family: var(--font-main);
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 900;
+      text-transform: uppercase;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      color: var(--primary-pink);
+      -webkit-text-stroke: 1.5px var(--text-black);
+      margin-bottom: 20px;
+    }
+
+    .score-overview {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 40px;
+    }
+
+    .score-card {
+      padding: 1.5rem;
+      border-radius: 12px;
+      background: var(--primary-yellow);
+      text-align: center;
+      border: 3px solid var(--text-black);
+      box-shadow: 6px 6px 0px 0px rgba(0, 0, 0, 1);
+    }
+
+    .score-val {
+      font-size: 2rem;
+      font-weight: 900;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .score-label {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--text-black);
+      text-transform: uppercase;
+    }
+
+    .insight-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-top: 24px;
+    }
+
+    .insight-box {
+      padding: 2rem;
+      border-radius: 12px;
+      background: var(--bg-white);
+      border: 3px solid var(--text-black);
+      box-shadow: 6px 6px 0px 0px rgba(0, 0, 0, 1);
+    }
+
+    .insight-box h4 {
+      font-size: 1.2rem;
+      font-weight: 900;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-transform: uppercase;
+    }
+
+    .insight-box p {
+      font-size: 1rem;
+      color: var(--text-black);
+      line-height: 1.6;
+      font-weight: 500;
+    }
+
+    .jobs-section {
+      margin-top: 48px;
+      padding-top: 40px;
+      border-top: 4px dashed var(--text-black);
+    }
+
+    .jobs-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .job-chip {
+      padding: 10px 24px;
+      background: var(--primary-mint);
+      border: 2px solid var(--text-black);
+      border-radius: 999px;
+      font-size: 1rem;
+      font-weight: 800;
+      box-shadow: 4px 4px 0px 0px rgba(0, 0, 0, 1);
+    }
+
+    .section-label {
+      font-size: 1rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-black);
+      background: var(--bg-white);
+      padding: 0.2rem 1rem;
+      border: 2px solid var(--text-black);
+      display: inline-block;
+    }
+
+    .result-actions {
+      display: flex;
+      gap: 2rem;
+      margin-top: 56px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-solid {
+      background: var(--primary-yellow);
+      color: var(--text-black);
+      padding: 1rem 2.5rem;
+      box-shadow: 6px 6px 0px 0px rgba(0, 0, 0, 1);
+    }
+
+    .btn-solid:hover {
+      background: var(--primary-mint);
+      transform: translate(-2px, -2px);
+      box-shadow: 8px 8px 0px 0px rgba(0, 0, 0, 1);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      border: none;
+      font-weight: 800;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
+    /* Step dots */
+    .step-dots {
+      display: flex;
+      gap: 6px;
+      margin-top: 10px;
+      justify-content: center;
+    }
+
+    .step-dot {
+      height: 4px;
+      border-radius: 100px;
+      background: var(--line);
+      transition: all 0.4s var(--ease-spring);
+      flex: 1;
+    }
+
+    .step-dot.active {
+      background: var(--accent);
+    }
+
+    .step-dot.done {
+      background: var(--success);
+    }
+
+    /* ─── CARD ─── */
+    .card {
+      background: var(--bg-white);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+    }
+
+    /* ─── HEADER CARD ─── */
+    .hdr {
+      padding: 2.5rem 2rem;
+      border-bottom: 1px solid var(--border-color);
+      text-align: center;
+    }
+
+    .hdr-eyebrow {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 10px;
+    }
+
+    .hdr h1 {
+      font-family: var(--font-heading);
+      font-size: clamp(1.5rem, 4vw, 2.5rem);
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      color: var(--text-black);
+      margin-bottom: 1.2rem;
+    }
+
+    .hdr-meta {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .hdr-chip {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--ink2);
+    }
+
+    .hdr-chip-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+
+    /* ─── QUESTION AREA ─── */
+    .q-area {
+      padding: 28px 32px;
+      min-height: 400px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* ─── PROFILE FORM ─── */
+    .profile-form {
+      background: var(--bg-color);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 1.6rem 1.8rem;
+      margin-bottom: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .profile-form-title {
+      font-family: var(--font-heading);
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+
+    .profile-fields {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    @media (max-width: 600px) {
+      .profile-fields { grid-template-columns: 1fr; }
+    }
+
+    .profile-field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .profile-field label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .profile-field input {
+      padding: 0.6rem 0.9rem;
+      border: 1.5px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      background: var(--bg-white);
+      font-family: var(--font-main);
+      font-size: 0.92rem;
+      font-weight: 400;
+      color: var(--text-black);
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .profile-field input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(0,0,0,0.06);
+    }
+
+    .profile-field input.input-error {
+      border-color: var(--danger);
+      animation: shake 0.4s var(--ease);
+    }
+
+    /* iOS-style slide transitions */
+    .q-content {
+      will-change: transform, opacity;
+    }
+
+    .q-content.slide-in-right {
+      animation: slideInRight var(--dur) var(--ease) both;
+    }
+
+    .q-content.slide-in-left {
+      animation: slideInLeft var(--dur) var(--ease) both;
+    }
+
+    .q-content.slide-out-left {
+      animation: slideOutLeft var(--dur) var(--ease) both;
+    }
+
+    .q-content.slide-out-right {
+      animation: slideOutRight var(--dur) var(--ease) both;
+    }
+
+    @keyframes slideInRight {
+      from {
+        transform: translateX(40px);
+        opacity: 0;
+      }
+
+      to {
+        transform: translateX(0);
+        opacity: 1;
+      }
+    }
+
+    @keyframes slideInLeft {
+      from {
+        transform: translateX(-40px);
+        opacity: 0;
+      }
+
+      to {
+        transform: translateX(0);
+        opacity: 1;
+      }
+    }
+
+    @keyframes slideOutLeft {
+      from {
+        transform: translateX(0);
+        opacity: 1;
+      }
+
+      to {
+        transform: translateX(-40px);
+        opacity: 0;
+      }
+    }
+
+    @keyframes slideOutRight {
+      from {
+        transform: translateX(0);
+        opacity: 1;
+      }
+
+      to {
+        transform: translateX(40px);
+        opacity: 0;
+      }
+    }
+
+    /* Page label */
+    .page-label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--ink3);
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      margin-bottom: 22px;
+    }
+
+    /* Question list */
+    .questions-list {
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+
+    /* Question item */
+    .q-item {
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 0.9rem 1rem;
+      background: var(--bg-white);
+      box-shadow: none;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .q-item.answered {
+      border-color: #4caf50;
+      background: #fafaf9;
+    }
+
+    .q-item.error {
+      border-color: var(--danger);
+      background: rgba(229, 57, 53, 0.03);
+      animation: shake 0.4s var(--ease);
+    }
+
+    @keyframes shake {
+
+      0%,
+      100% {
+        transform: translateX(0);
+      }
+
+      25% {
+        transform: translateX(-6px);
+      }
+
+      75% {
+        transform: translateX(6px);
+      }
+    }
+
+    .q-text {
+      font-family: var(--font-main);
+      font-size: 0.92rem;
+      font-weight: 400;
+      color: var(--text-black);
+      line-height: 1.5;
+      flex: 1;
+    }
+
+    /* Options Container */
+    .options-row {
+      display: flex;
+      flex-direction: row;
+      justify-content: flex-end;
+      gap: 20px;
+      margin-top: 0;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    /* Option Label as a Column */
+    .opt-label {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      cursor: pointer;
+      user-select: none;
+      position: relative;
+      padding: 0;
+      border: none;
+      background: transparent;
+      box-shadow: none;
+    }
+
+    /* Hide native radio */
+    .opt-label input[type="radio"] {
+      position: absolute;
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    /* The Circular Button */
+    .opt-circle {
+      width: 42px; height: 42px;
+      border-radius: 50%;
+      border: 1.5px solid var(--border-color);
+      background: var(--bg-white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s ease;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .opt-label:hover .opt-circle {
+      border-color: var(--accent);
+      background: var(--bg-color);
+      transform: scale(1.1);
+    }
+
+    .opt-label:active .opt-circle {
+      transform: scale(0.93);
+    }
+
+    .opt-label:has(input:checked) .opt-circle {
+      background: var(--accent);
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(0,0,0,0.08);
+    }
+
+    /* Scale header */
+    .scale-header {
+      display: flex;
+      flex-direction: row;
+      justify-content: flex-end;
+      gap: 20px;
+      padding: 0 1rem 0 0;
+      margin-bottom: 4px;
+    }
+    .scale-label {
+      width: 42px;
+      text-align: center;
+      font-size: 0.64rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      line-height: 1.2;
+    }
+
+    /* ─── FOOTER ─── */
+    .footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 24px 32px;
+      background: transparent;
+      gap: 12px;
+    }
+
+    /* Buttons — Pill Style from Image */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 0.75rem 2rem;
+      border-radius: 999px;
+      font-family: var(--font-main);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      background: var(--accent);
+      color: white;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.2s ease;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--accent-hover);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translateY(0);
+      box-shadow: none;
+    }
+
+    .btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .btn-ghost {
+      background: var(--bg-white);
+      color: var(--text-black);
+      border: 1px solid var(--border-color);
+    }
+    .btn-ghost:hover:not(:disabled) {
+      background: var(--bg-color);
+    }
+
+    .btn-primary { background: var(--accent); }
+    .btn-primary:not(:disabled):hover { background: var(--accent-hover); }
+
+    .btn-finish {
+      background: var(--accent);
+      color: white;
+    }
+    .btn-finish:not(:disabled):hover { background: var(--accent-hover); }
+
+    .page-info {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--ink3);
+      white-space: nowrap;
+    }
+
+    /* ─── RESULT ─── */
+    .result-screen {
+      display: none;
+    }
+
+    .result-hdr {
+      padding: 40px 32px 32px;
+      border-bottom: 1px solid var(--line);
+      text-align: center;
+    }
+
+    .result-icon {
+      font-size: 3rem;
+      margin-bottom: 14px;
+      display: block;
+      animation: popIn 0.5s var(--ease-spring) both;
+    }
+
+    @keyframes popIn {
+      from {
+        transform: scale(0.6);
+        opacity: 0;
+      }
+
+      to {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+
+    .result-hdr h2 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      margin-bottom: 8px;
+    }
+
+    .result-hdr p {
+      font-size: 0.88rem;
+      color: var(--ink2);
+      line-height: 1.6;
+      max-width: 420px;
+      margin: 0 auto;
+    }
+
+    .result-body {
+      padding: 28px 32px 36px;
+    }
+
+    .section-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--ink3);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 14px;
+    }
+
+    /* Group cards */
+    .group-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+
+    .group-card {
+      border: 1.5px solid var(--line);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      transition: border-color 0.3s, box-shadow 0.3s;
+      opacity: 0;
+      transform: translateY(14px);
+      animation: fadeUp 0.45s var(--ease) forwards;
+    }
+
+    .group-card.top {
+      border-color: var(--accent);
+      background: var(--accent-light);
+    }
+
+    .group-card:hover {
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+      border-color: rgba(0, 113, 227, 0.3);
+    }
+
+    @keyframes fadeUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .group-card:nth-child(1) {
+      animation-delay: 0.05s;
+    }
+
+    .group-card:nth-child(2) {
+      animation-delay: 0.12s;
+    }
+
+    .group-card:nth-child(3) {
+      animation-delay: 0.18s;
+    }
+
+    .group-card:nth-child(4) {
+      animation-delay: 0.24s;
+    }
+
+    .group-card:nth-child(5) {
+      animation-delay: 0.30s;
+    }
+
+    .group-card:nth-child(6) {
+      animation-delay: 0.36s;
+    }
+
+    .group-card-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .group-icon {
+      font-size: 1.1rem;
+    }
+
+    .group-name {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--ink);
+      flex: 1;
+    }
+
+    .group-top-badge {
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: white;
+      border: 1.5px solid var(--accent);
+      padding: 2px 9px;
+      border-radius: 100px;
+      letter-spacing: 0.03em;
+    }
+
+    .group-pct {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--ink2);
+      min-width: 40px;
+      text-align: right;
+    }
+
+    .group-card.top .group-pct {
+      color: var(--accent);
+    }
+
+    .bar-track {
+      height: 4px;
+      background: var(--line);
+      border-radius: 100px;
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 100px;
+      background: var(--ink3);
+      transition: width 1s var(--ease-spring);
+    }
+
+    .group-card.top .bar-fill {
+      background: var(--accent);
+    }
+
+    .group-desc {
+      font-size: 0.8rem;
+      color: var(--ink2);
+      line-height: 1.6;
+    }
+
+    /* ─── RESULT ANALYSIS ─── */
+
+    /* Narrative paragraph */
+    .result-narrative {
+      font-size: 0.95rem;
+      font-weight: 400;
+      color: var(--ink);
+      line-height: 1.8;
+      margin-bottom: 28px;
+      padding: 22px 24px;
+      background: var(--bg);
+      border-radius: var(--radius);
+      border-left: 3px solid var(--accent);
+    }
+
+    .result-narrative strong {
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    /* Score overview bar handled above */
+
+    .score-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 12px 0;
+      border-bottom: 2px solid var(--text-black);
+    }
+
+    .score-row:last-child {
+      border-bottom: none;
+    }
+
+    .score-row-name {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 200px;
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--text-black);
+      text-transform: uppercase;
+    }
+
+    .score-row-name.is-top {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .score-row-bar {
+      flex: 1;
+      height: 12px;
+      background: #e0e0e0;
+      border: 2px solid var(--text-black);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .score-row-fill {
+      height: 100%;
+      background: var(--primary-mint);
+      border-right: 2px solid var(--text-black);
+      transition: width 1.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .score-row.is-top .score-row-fill {
+      background: var(--primary-pink);
+    }
+
+    .score-row-pct {
+      font-size: 1rem;
+      font-weight: 900;
+      background: var(--primary-yellow);
+      color: var(--text-black);
+      border: 2px solid var(--text-black);
+      padding: 4px 12px;
+      min-width: 65px;
+      text-align: center;
+      box-shadow: 4px 4px 0px 0px rgba(0,0,0,1);
+    }
+
+    .score-row.is-top .score-row-pct {
+      background: var(--primary-pink);
+      color: white;
+    }
+
+    /* Clickable score rows */
+    .score-row {
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    .score-row:hover {
+      background: #fffbea;
+    }
+    .score-row.active-detail {
+      background: var(--primary-yellow);
+    }
+    .score-row.active-detail.is-top {
+      background: #ffd6e8;
+    }
+    .score-row-hint {
+      font-size: 0.7rem;
+      color: #888;
+      font-weight: 500;
+      min-width: 70px;
+      text-align: right;
+      letter-spacing: 0.02em;
+    }
+
+    /* Detail panel accordion */
+    .group-detail-panel {
+      display: none;
+      padding: 22px 24px;
+      background: #fff;
+      border: 2px solid var(--text-black);
+      border-top: none;
+      box-shadow: 4px 4px 0px 0px rgba(0,0,0,0.5);
+      margin-bottom: 8px;
+      animation: fadeUp 0.25s ease both;
+    }
+    .group-detail-panel.open {
+      display: block;
+    }
+    .group-detail-panel h4 {
+      font-size: 0.85rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+      padding-bottom: 6px;
+      border-bottom: 2px solid var(--text-black);
+    }
+    .group-detail-panel h4.traits  { color: #555; }
+    .group-detail-panel h4.strengths { color: var(--primary-mint); }
+    .group-detail-panel h4.weaknesses { color: var(--primary-pink); }
+    .group-detail-panel h4.potential { color: var(--text-black); }
+    .group-detail-panel ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+    .group-detail-panel ul li {
+      font-size: 0.88rem;
+      line-height: 1.5;
+      padding-left: 16px;
+      position: relative;
+      color: #333;
+      font-weight: 500;
+    }
+    .group-detail-panel ul li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 8px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--text-black);
+    }
+    .group-detail-panel .detail-narrative {
+      font-size: 0.9rem;
+      line-height: 1.7;
+      color: #222;
+      font-style: italic;
+      border-left: 4px solid var(--primary-yellow);
+      padding-left: 14px;
+      margin-bottom: 16px;
+    }
+    .group-detail-panel .detail-jobs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .group-detail-panel .detail-job-chip {
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: var(--primary-mint);
+      border: 2px solid var(--text-black);
+      padding: 4px 12px;
+      border-radius: 999px;
+      box-shadow: 2px 2px 0 rgba(0,0,0,1);
+    }
+
+    /* 4 insight blocks */
+    .insight-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .insight-block {
+      border: 1.5px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px 18px 16px;
+      opacity: 0;
+      transform: translateY(12px);
+      animation: fadeUp 0.45s var(--ease) forwards;
+    }
+
+    .insight-block:nth-child(1) {
+      animation-delay: 0.1s;
+      border-top: 3px solid #6e6e73;
+    }
+
+    .insight-block:nth-child(2) {
+      animation-delay: 0.18s;
+      border-top: 3px solid var(--success);
+    }
+
+    .insight-block:nth-child(3) {
+      animation-delay: 0.26s;
+      border-top: 3px solid var(--warn);
+    }
+
+    .insight-block:nth-child(4) {
+      animation-delay: 0.34s;
+      border-top: 3px solid var(--accent);
+    }
+
+    .insight-label {
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .insight-block:nth-child(1) .insight-label {
+      color: #6e6e73;
+    }
+
+    .insight-block:nth-child(2) .insight-label {
+      color: var(--success);
+    }
+
+    .insight-block:nth-child(3) .insight-label {
+      color: var(--warn);
+    }
+
+    .insight-block:nth-child(4) .insight-label {
+      color: var(--accent);
+    }
+
+    .insight-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .insight-list li {
+      font-size: 0.82rem;
+      color: var(--ink2);
+      line-height: 1.5;
+      padding-left: 14px;
+      position: relative;
+    }
+
+    .insight-list li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 7px;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: currentColor;
+      opacity: 0.5;
+    }
+
+    /* Jobs section */
+    .jobs-section {
+      background: #fafafa;
+      border: 1.5px solid #eee;
+      border-radius: 16px;
+      padding: 30px;
+      margin-bottom: 40px;
+    }
+
+    .jobs-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .job-chip {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-black);
+      background: white;
+      border: 2px solid var(--text-black);
+      padding: 12px 24px;
+      border-radius: 10px;
+      box-shadow: 4px 4px 0px 0px #8C7864;
+      transition: all 0.3s var(--ease);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .job-chip:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0px 0px #4E4034;
+      background: #fff;
+    }
+
+    /* Insight Grid */
+    .insight-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 25px;
+      margin-bottom: 50px;
+    }
+
+    .insight-block {
+      background: #ffffff;
+      border: 1px solid #f0f0f0;
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+      transition: transform 0.3s ease;
+      opacity: 1 !important; /* Ensure visibility */
+      transform: none !important; /* Reset any shifts */
+      animation: none !important; /* Remove potentially broken animations */
+    }
+
+    .insight-block:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+    }
+
+    .insight-label {
+      font-size: 0.95rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 16px;
+      color: var(--primary-pink);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .insight-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .insight-list li {
+      position: relative;
+      padding-left: 0;
+      margin-bottom: 10px;
+      font-size: 0.9rem;
+      line-height: 1.5;
+      color: #444;
+    }
+
+    .insight-list li::before {
+      content: '';
+      position: absolute;
+    }
+
+    /* ─── SCIENTIFIC MODELS ─── */
+    .theory-box {
+      background: var(--bg-white);
+      border: 3px solid var(--text-black);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      margin-top: 32px;
+      margin-bottom: 32px;
+      box-shadow: 6px 6px 0px 0px rgba(0,0,0,1);
+    }
+    .theory-title {
+      font-family: var(--font-heading);
+      font-size: 1.25rem;
+      font-weight: 900;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text-black);
+      text-transform: uppercase;
+    }
+    .theory-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 24px;
+    }
+    .model-section h4 {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+      border-bottom: 1.5px solid var(--text-black);
+      padding-bottom: 6px;
+      font-weight: 800;
+    }
+    .model-list {
+      list-style: none;
+      padding: 0;
+    }
+    .model-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 0;
+      font-size: 0.85rem;
+      border-bottom: 1px dashed #eee;
+    }
+    .model-item:last-child { border-bottom: none; }
+    .model-item-label {
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+    .model-item-value {
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      border: 1.5px solid var(--text-black);
+      text-transform: uppercase;
+    }
+    .val-vhigh { background: #4E4034; color: white; border: none; } /* Deep Mocha for HIGH */
+    .val-med   { background: #8C7864; color: white; border: none; } /* Cozy Walnut for MEDIUM */
+    .val-low   { background: #B7A996; color: white; border: none; } /* Natural Stone for LOW */
+
+    /* ── Theory Vertical List ── */
+    .theory-box {
+      background: var(--bg-white);
+      border: 3px solid var(--text-black);
+      border-radius: 12px;
+      padding: 30px;
+      margin-top: 40px;
+      margin-bottom: 40px;
+      box-shadow: 8px 8px 0px 0px rgba(0,0,0,1);
+    }
+    .theory-title {
+      font-size: 1.4rem;
+      font-weight: 900;
+      margin-bottom: 30px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      border-bottom: 3px solid var(--text-black);
+      padding-bottom: 15px;
+    }
+    .theory-vertical-list { display: flex; flex-direction: column; gap: 40px; }
+    .theory-section {
+      border: 2px solid var(--text-black);
+      border-radius: 12px;
+      background: #fafafa;
+      padding: 20px;
+    }
+    .theory-section-hdr {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 0 0 15px 0;
+      font-weight: 900;
+      font-size: 1.1rem;
+      border-bottom: 1.5px dashed #ccc;
+      margin-bottom: 15px;
+    }
+    .theory-section-hdr span { flex: 1; }
+    .theory-section-hdr small { font-weight: 400; opacity: 0.6; font-size: 0.8rem; display: block; }
+    .theory-section-icon { font-size: 1.5rem; }
+
+    /* Dimension items */
+    .dim-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px; }
+    .dim-item { padding: 15px; background: white; border: 1.5px solid #eee; border-radius: 8px; }
+    .dim-item-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      gap: 10px;
+    }
+    .dim-label {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--text-black);
+    }
+    .dim-badge {
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+    }
+    .dim-bar-track {
+      height: 8px;
+      background: #f0f0f0;
+      border-radius: 4px;
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+    .dim-bar-fill {
+      height: 100%;
+      transition: width 1s ease-out;
+    }
+    .dim-desc {
+      font-size: 0.85rem;
+      color: #444;
+      line-height: 1.6;
+      margin: 0;
+      font-style: normal;
+    }
+
+
+    /* Result actions */
+    .result-actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn-outline {
+      background: var(--bg-white);
+      color: var(--text-black);
+      flex: 1;
+      justify-content: center;
+    }
+
+    .btn-outline:hover {
+      background: var(--primary-yellow);
+    }
+
+    .btn-solid {
+      background: var(--primary-mint);
+      color: var(--text-black);
+      flex: 1;
+      justify-content: center;
+    }
+
+    .btn-solid:hover {
+      background: #00d998;
+    }
+
+    @media (max-width: 520px) {
+      .insight-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* ─── TOAST ─── */
+    .toast {
+      position: fixed;
+      bottom: 36px;
+      left: 50%;
+      transform: translateX(-50%) translateY(8px);
+      background: rgba(29, 29, 31, 0.92);
+      color: rgba(255, 255, 255, 0.95);
+      padding: 10px 22px;
+      border-radius: 100px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      opacity: 0;
+      transition: opacity 0.3s var(--ease), transform 0.3s var(--ease);
+      z-index: 9999;
+      white-space: nowrap;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      pointer-events: none;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 600px) {
+      body {
+        padding: 20px 12px 60px;
+      }
+
+      .hdr,
+      .q-area,
+      .result-hdr,
+      .result-body {
+        padding-left: 20px;
+        padding-right: 20px;
+      }
+
+      .footer {
+        padding: 16px 20px 20px;
+      }
+
+      .hdr h1 {
+        font-size: 1.2rem;
+      }
+
+      .result-hdr h2 {
+        font-size: 1.3rem;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .btn {
+        padding: 10px 16px;
+        font-size: 0.82rem;
+      }
+
+      .hdr-meta {
+        gap: 12px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="shell">
+
+
+
+    <!-- PROGRESS -->
+    <header class="main-header">
+    <a href="index.html">
+      <img src="logo.png" alt="Keyreer Logo" class="main-logo">
+    </a>
+  </header>
+
+  <div class="progress-shell" id="progressShell">
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+      </div>
+      <div class="step-dots" id="stepDots" style="display: none;">
+        <!-- Tạm thời ẩn các dấu chấm vì có 35 trang -->
+      </div>
+    </div>
+
+    <!-- MAIN CARD -->
+    <div class="card">
+
+      <!-- HEADER -->
+      <div class="hdr" id="hdrBlock">
+        <h1>Khám Phá Nghề Nghiệp Phù Hợp Với Bạn</h1>
+      
+      </div>
+
+      <!-- QUESTION AREA -->
+      <div class="q-area" id="questionArea"></div>
+
+      <!-- FOOTER -->
+      <div class="footer" id="quizFooter">
+        <button class="btn btn-ghost" id="prevBtn" onclick="goPage(-1)" disabled>Trước</button>
+        <span class="page-info" id="pageInfo" style="display: none;">Trang <strong>1</strong> / 4</span>
+        <button class="btn btn-primary" id="nextBtn" onclick="goPage(1)">Tiếp</button>
+      </div>
+
+      <!-- RESULT SCREEN -->
+      <div class="result-screen" id="resultScreen">
+        <div class="result-hdr" style="text-align: center; margin-bottom: 40px;">
+          <h2 id="resultTitle" style="font-family: var(--font-main); font-size: clamp(2rem, 6vw, 3.5rem); font-weight: 900; text-transform: uppercase; color: var(--primary-pink); -webkit-text-stroke: 2px var(--text-black); line-height: 1.1; margin: 0;">KẾT QUẢ CỦA BẠN</h2>
+        </div>
+        <div class="result-body" id="resultBody"></div>
+      </div>
+
+    </div><!-- /card -->
+
+  </div><!-- /shell -->
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // ============================
+    //  DATA
+    // ============================
+    const questions = [
+      { text: "Tôi thích dành thời gian để thiết kế ứng dụng, đồ họa, video hoặc tạo nội dung sáng tạo.", group: "creative" },
+      { text: "Tôi cảm thấy hào hứng khi thử nghiệm những ý tưởng mới dù chưa chắc chắn sẽ thành công.", group: "creative" },
+      { text: "Tôi thích viết lách, vẽ tranh, chụp ảnh hoặc sáng tác theo phong cách riêng của mình.", group: "creative" },
+      { text: "Tôi thích dẫn dắt nhóm và thuyết phục mọi người thực hiện ý tưởng của mình.", group: "leader" },
+      { text: "Tôi cảm thấy động lực khi đạt được thành tích cao và được người khác công nhận.", group: "leader" },
+      { text: "Tôi thích tổ chức sự kiện, gây quỹ hoặc bán hàng.", group: "leader" },
+      { text: "Tôi cảm thấy thoải mái khi làm việc theo quy trình rõ ràng và ổn định.", group: "order" },
+      { text: "Tôi thường kiểm tra lỗi cẩn thận và hoàn thành công việc đúng hạn.", group: "order" },
+      { text: "Tôi thích làm bảng tính chi tiết, lập kế hoạch và quản lý dữ liệu.", group: "order" },
+      { text: "Tôi thường dừng lại để lắng nghe và hỗ trợ bạn bè khi họ gặp khó khăn.", group: "social" },
+      { text: "Tôi thích tham gia tình nguyện hoặc hoạt động giúp đỡ cộng đồng.", group: "social" },
+      { text: "Tôi cảm thấy ý nghĩa khi làm việc giúp đỡ nhiều người hoặc cải thiện xã hội.", group: "social" },
+      { text: "Tôi thích sửa chữa máy móc, lắp ráp đồ dùng hoặc làm việc với tay chân.", group: "technical" },
+      { text: "Tôi thích làm việc ngoài trời với dụng cụ hoặc máy móc.", group: "technical" },
+      { text: "Tôi thích phân tích dữ liệu hoặc tìm hiểu nguyên nhân gốc rễ của vấn đề.", group: "analyst" },
+      { text: "Tôi thích đọc sách hoặc nghiên cứu vấn đề phức tạp.", group: "analyst" },
+      { text: "Tôi thích học những kiến thức hoặc kỹ năng hoàn toàn mới lạ.", group: "analyst" },
+      { text: "Tôi coi trọng việc được tự do quyết định cách làm việc theo ý mình.", group: "creative" },
+      { text: "Tôi muốn công việc mang lại thu nhập tốt và cơ hội thăng tiến rõ ràng.", group: "leader" },
+      { text: "Tôi coi trọng sự ổn định và an ninh lâu dài trong công việc.", group: "order" },
+      { text: "Tôi quan tâm đến việc giữ gìn truyền thống gia đình và tuân thủ quy tắc xã hội.", group: "order" },
+      { text: "Tôi muốn công việc của mình đóng góp cho cộng đồng hoặc đất nước.", group: "social" },
+      { text: "Tôi là người năng động và thích gặp gỡ, nói chuyện với nhiều người.", group: "leader" },
+      { text: "Tôi hay lo lắng và dễ stress khi có thay đổi lớn.", group: "order" },
+      { text: "Tôi thường hy sinh thời gian cá nhân để giúp đỡ đồng nghiệp hoặc bạn bè.", group: "social" },
+      { text: "Tôi thích thử thách bản thân và trải nghiệm phiêu lưu.", group: "creative" },
+      { text: "Tôi thường quên thời gian khi làm việc sáng tạo hoặc giúp đỡ người khác.", group: "creative" },
+      { text: "Tôi tự tin nhất ở kỹ năng sáng tạo, thiết kế hoặc viết lách.", group: "creative" },
+      { text: "Tôi muốn đóng góp cho lĩnh vực giáo dục, môi trường hoặc công nghệ hỗ trợ xã hội.", group: "social" },
+      { text: "Tôi sẵn sàng học thêm kỹ năng để kiếm tiền từ những điều mình đam mê.", group: "creative" },
+      { text: "Tôi thích công việc cho phép thể hiện ý tưởng cá nhân một cách tự do.", group: "creative" },
+      { text: "Tôi thấy hạnh phúc khi thấy người khác tiến bộ nhờ sự giúp đỡ của mình.", group: "social" },
+      { text: "Tôi thích công việc có cơ hội cạnh tranh và thăng tiến nhanh.", group: "leader" },
+      { text: "Tôi cảm thấy thoải mái nhất khi mọi thứ diễn ra theo kế hoạch rõ ràng.", group: "order" },
+      { text: "Tôi mong muốn sự nghiệp tương lai của mình mang lại cả ý nghĩa cá nhân lẫn lợi ích cho xã hội.", group: "social" }
+    ];
+
+    const groupInfo = {
+      creative: {
+        name: "Sáng Tạo & Nghệ Thuật",
+        icon: "",
+        narrative: "Bạn là người sống bằng cảm xúc và hình ảnh. Tâm trí bạn luôn vận động — liên tục phác thảo, kết nối ý tưởng và tìm cách biến chúng thành điều gì đó hữu hình. Bạn không giỏi theo quy trình cứng nhắc, nhưng bạn có thứ mà không ai dạy được: <strong>trực giác thẩm mỹ và khả năng truyền cảm hứng</strong> cho người khác thông qua tác phẩm của mình.",
+        traits: ["Giàu trí tưởng tượng, tư duy phi tuyến", "Nhạy cảm với cái đẹp và chi tiết", "Thích làm việc độc lập theo nhịp riêng", "Dễ bị cuốn vào trạng thái 'flow'"],
+        strengths: ["Tạo ra ý tưởng mới mẻ và khác biệt", "Kể chuyện hấp dẫn qua hình ảnh, ngôn từ", "Thích nghi tốt với môi trường thay đổi", "Có phong cách cá nhân rõ nét"],
+        weaknesses: ["Dễ trì hoãn khi thiếu cảm hứng", "Khó làm việc trong môi trường quá cứng nhắc", "Đôi khi bỏ dở dự án khi có ý tưởng mới", "Nhạy cảm với phê bình về tác phẩm"],
+        potential: ["Xây dựng thương hiệu cá nhân mạnh mẽ", "Khởi nghiệp trong lĩnh vực sáng tạo số", "Kết hợp nghệ thuật và công nghệ (GenAI, NFT...)", "Trở thành giọng nói truyền cảm hứng cho thế hệ mới"],
+        jobs: ["Nhà thiết kế đồ họa", "Content Creator", "UX/UI Designer", "Nhiếp ảnh gia", "Biên kịch", "Art Director"]
+      },
+      leader: {
+        name: "Lãnh Đạo & Kinh Doanh",
+        icon: "",
+        narrative: "Bạn sinh ra để đứng ở vị trí dẫn đầu. Bạn không chỉ nhìn thấy cơ hội mà còn biết cách biến chúng thành hành động cụ thể. Lời nói của bạn có sức thuyết phục, và bạn hiểu rằng <strong>ảnh hưởng thực sự đến từ việc khiến người khác muốn đi cùng bạn</strong> — không phải từ mệnh lệnh.",
+        traits: ["Tự tin, quyết đoán và chủ động", "Giỏi đọc người và xây dựng quan hệ", "Tư duy chiến lược dài hạn", "Thích môi trường cạnh tranh lành mạnh"],
+        strengths: ["Truyền động lực và gắn kết đội nhóm", "Ra quyết định nhanh dưới áp lực", "Đàm phán và thuyết phục hiệu quả", "Nhìn thấy bức tranh tổng thể"],
+        weaknesses: ["Đôi khi thiếu kiên nhẫn với tiểu tiết", "Có xu hướng kiểm soát quá mức", "Khó chấp nhận ý kiến trái chiều", "Dễ quá tải khi ôm đồm nhiều việc"],
+        potential: ["Xây dựng startup từ 0 đến thành công", "Trở thành nhà lãnh đạo trong tổ chức lớn", "Phát triển mạng lưới ảnh hưởng rộng", "Dẫn dắt transformation trong thời đại số"],
+        jobs: ["Quản lý dự án", "Doanh nhân", "Kinh doanh bán hàng", "PR & Truyền thông", "Chuyên viên chiến lược", "CEO / Founder"]
+      },
+      social: {
+        name: "Hỗ Trợ & Cộng Đồng",
+        icon: "",
+        narrative: "Trái tim bạn hướng về con người. Bạn cảm nhận được nỗi đau của người khác như thể của chính mình, và điều đó khiến bạn trở thành người mà ai cũng muốn tìm đến khi khó khăn. Sức mạnh thực sự của bạn không nằm ở kiến thức hay kỹ năng — mà ở <strong>khả năng tạo ra sự kết nối chân thật và bền vững</strong> giữa người với người.",
+        traits: ["Đồng cảm sâu sắc, lắng nghe chủ động", "Đặt lợi ích tập thể lên trên cá nhân", "Xây dựng niềm tin một cách tự nhiên", "Cảm thấy có ý nghĩa khi phục vụ cộng đồng"],
+        strengths: ["Hòa giải xung đột và tạo bầu không khí tích cực", "Giỏi giáo dục, hướng dẫn và truyền đạt", "Duy trì mối quan hệ lâu dài", "Nhận biết nhu cầu cảm xúc của người khác"],
+        weaknesses: ["Khó nói 'không', dễ bị choáng ngợp bởi vấn đề của người khác", "Bỏ qua nhu cầu bản thân vì cố giúp người", "Ít cạnh tranh trong môi trường đề cao thành tích cá nhân", "Dễ tổn thương khi không được trân trọng"],
+        potential: ["Xây dựng phong trào xã hội có tác động lớn", "Kết hợp empathy với công nghệ (EdTech, HealthTech)", "Trở thành mentor hoặc coach chuyên nghiệp", "Lãnh đạo tổ chức phi lợi nhuận có tầm vóc"],
+        jobs: ["Giáo viên / Giảng viên", "Tư vấn tâm lý", "Công tác xã hội", "Nhân sự (HR)", "NGO / Phi lợi nhuận", "Y tế cộng đồng"]
+      },
+      order: {
+        name: "Tổ Chức & Hành Chính",
+        icon: "",
+        narrative: "Bạn là người giữ cho mọi thứ vận hành trơn tru. Trong khi người khác đang nói về ý tưởng, bạn đã lên kế hoạch, chia nhỏ công việc và theo dõi từng bước tiến độ. Bạn có thứ mà thế giới hiện đại cần hơn bao giờ hết: <strong>sự đáng tin cậy và khả năng đưa hệ thống vào trật tự</strong>.",
+        traits: ["Ngăn nắp, cẩn thiện và có hệ thống", "Tôn trọng quy tắc và cam kết", "Thích sự ổn định và có thể dự đoán", "Hoàn thành công việc đúng hạn, đúng tiêu chuẩn"],
+        strengths: ["Quản lý quy trình và tài liệu xuất sắc", "Phát hiện lỗi và rủi ro sớm", "Đáng tin cậy trong công việc áp lực cao", "Lập kế hoạch chi tiết và khả thi"],
+        weaknesses: ["Khó thích nghi khi có thay đổi đột ngột", "Có xu hướng perfectionism gây trì hoãn", "Ít linh hoạt trong tư duy sáng tạo", "Đôi khi quá tập trung vào tiểu tiết, bỏ quên bức tranh lớn"],
+        potential: ["Xây dựng hệ thống quản trị doanh nghiệp chuyên nghiệp", "Kết hợp kỹ năng tổ chức với công nghệ (ERP, automation)", "Trở thành COO hoặc chuyên gia vận hành", "Dẫn dắt chuyển đổi số trong tổ chức"],
+        jobs: ["Kế toán / Tài chính", "Hành chính – Văn phòng", "Quản lý chất lượng", "Luật sư / Pháp chế", "Ngân hàng", "Business Analyst"]
+      },
+      analyst: {
+        name: "Phân Tích & Nghiên Cứu",
+        icon: "",
+        narrative: "Bạn không hài lòng với câu trả lời trên bề mặt. Bạn muốn hiểu tại sao, như thế nào, và từ đâu — rồi dùng những hiểu biết đó để tạo ra giải pháp vượt trội. Tâm trí phân tích của bạn là tài sản hiếm có trong thế giới đầy thông tin nhưng thiếu sự hiểu biết sâu sắc này.",
+        traits: ["Tư duy logic, khách quan và có cơ sở", "Kiên nhẫn với vấn đề phức tạp", "Thích học liên tục và đào sâu", "Đặt câu hỏi trước khi đưa ra kết luận"],
+        strengths: ["Phân tích dữ liệu và đưa ra insight có giá trị", "Giải quyết vấn đề có cấu trúc và logic", "Học nhanh các khái niệm kỹ thuật phức tạp", "Đánh giá rủi ro một cách toàn diện"],
+        weaknesses: ["Overthinking khiến khó ra quyết định nhanh", "Ít chú trọng đến yếu tố cảm xúc trong giao tiếp", "Có thể bị cô lập khi đắm chìm trong nghiên cứu", "Đôi khi giải thích quá phức tạp với người không chuyên"],
+        potential: ["Dẫn đầu trong lĩnh vực AI, Data Science", "Tạo ra nghiên cứu có tác động chính sách", "Kết hợp phân tích với storytelling để truyền đạt insight", "Trở thành chuyên gia tư vấn được tìm kiếm nhiều nhất"],
+        jobs: ["Data Analyst / Scientist", "Nghiên cứu viên", "Kỹ sư phần mềm", "Chuyên gia AI/ML", "Bác sĩ / Dược sĩ", "Nhà khoa học"]
+      },
+      technical: {
+        name: "Kỹ Thuật & Thực Hành",
+        icon: "",
+        narrative: "Bạn tin vào những gì có thể chạm tay vào, đo lường và kiểm tra được. Khi người khác thảo luận lý thuyết, bạn đã bắt tay vào làm. Sự thực dụng và khéo léo của bạn là nền tảng của mọi công trình, sản phẩm và hệ thống trong thế giới vật lý lẫn kỹ thuật số.",
+        traits: ["Tư duy thực tiễn, hành động hơn lý thuyết", "Tỉ mỉ với chất lượng và độ chính xác kỹ thuật", "Kiên trì với vấn đề khó cho đến khi giải quyết xong", "Thích làm việc độc lập hoặc nhóm nhỏ"],
+        strengths: ["Xây dựng, vận hành và bảo trì hệ thống", "Tìm và sửa lỗi kỹ thuật nhanh chóng", "Đáng tin cậy trong các dự án đòi hỏi độ chính xác cao", "Thích nghi với công cụ và công nghệ mới"],
+        weaknesses: ["Ít thoải mái với công việc định tính hay cảm tính", "Có thể gặp khó khăn trong giao tiếp và thuyết trình", "Đôi khi bỏ qua yếu tố con người trong quyết định kỹ thuật", "Ít hứng thú với chiến lược dài hạn"],
+        potential: ["Trở thành chuyên gia kỹ thuật hàng đầu trong lĩnh vực", "Kết hợp kỹ năng thủ công với automation và robotics", "Xây dựng sản phẩm phần cứng/phần mềm độc lập", "Dẫn dắt đội kỹ thuật trong các dự án quy mô lớn"],
+        jobs: ["Kỹ sư cơ khí", "Kỹ thuật viên", "Kiến trúc sư", "Lập trình viên", "Kỹ sư xây dựng", "Thợ điện tử"]
+      }
+    };
+
+    let answers = new Array(35).fill(null);
+
+    // Scale labels
+    const SCALE_LABELS = ['Rất đúng', 'Khá đúng', 'Bình thường', 'Ít đúng', 'Không đúng'];
+
+    // ============================
+    //  RENDER — toàn bộ 35 câu trên 1 trang
+    // ============================
+    function renderPage() {
+      const area = document.getElementById('questionArea');
+
+      // Khôi phục giá trị đã lưu (nếu có)
+      const savedProfile = JSON.parse(localStorage.getItem('keyreer_profile') || '{}');
+
+      let html = `
+        <div class="q-content" id="qContent">
+
+          <!-- SCALE HEADER -->
+          <div class="scale-header">
+            ${[5,4,3,2,1].map((s,i) => `<div class="scale-label">${SCALE_LABELS[i]}</div>`).join('')}
+          </div>
+
+          <div class="questions-list" id="qList">
+      `;
+
+      questions.forEach((q, qi) => {
+        const ans = answers[qi];
+        const answeredClass = ans !== null ? 'answered' : '';
+        html += `
+          <div class="q-item ${answeredClass}" id="qitem-${qi}">
+            <div class="q-text">${q.text}</div>
+            <div class="options-row">
+              ${buildOption(qi, 5)}
+              ${buildOption(qi, 4)}
+              ${buildOption(qi, 3)}
+              ${buildOption(qi, 2)}
+              ${buildOption(qi, 1)}
+            </div>
+          </div>
+        `;
+      });
+
+      html += `</div></div>`;
+      area.innerHTML = html;
+
+      updateNav();
+      updateProgress();
+    }
+
+    function buildOption(qi, score) {
+      const checked = answers[qi] === score ? 'checked' : '';
+      return `
+        <label class="opt-label" for="q${qi}_s${score}">
+          <input type="radio" id="q${qi}_s${score}" name="q${qi}" value="${score}" ${checked}
+            onchange="saveAnswer(${qi}, ${score})">
+          <div class="opt-circle"></div>
+        </label>
+      `;
+    }
+
+    function saveAnswer(qi, score) {
+      answers[qi] = score;
+      const item = document.getElementById(`qitem-${qi}`);
+      if (item) item.classList.add('answered');
+      updateProgress();
+    }
+
+    // ============================
+    //  NAVIGATION — single page
+    // ============================
+    function updateNav() {
+      const prevBtn = document.getElementById('prevBtn');
+      const nextBtn = document.getElementById('nextBtn');
+      const pageInfo = document.getElementById('pageInfo');
+
+      prevBtn.disabled = false;
+      prevBtn.innerHTML = 'Trang chủ';
+      prevBtn.onclick = () => window.location.href = 'index.html';
+
+      nextBtn.innerHTML = 'Xem kết quả';
+      nextBtn.className = 'btn btn-finish';
+      nextBtn.onclick = () => {
+        // Validate quiz answers
+        const unanswered = answers.map((a, i) => a === null ? i : -1).filter(i => i >= 0);
+        if (unanswered.length > 0) {
+          showToast(`Còn ${unanswered.length} câu chưa trả lời`);
+          unanswered.forEach(qi => {
+            const el = document.getElementById(`qitem-${qi}`);
+            if (el) {
+              el.classList.add('error');
+              setTimeout(() => el.classList.remove('error'), 700);
+              if (qi === unanswered[0]) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+          });
+          return;
+        }
+        showResult();
+      };
+
+      if (pageInfo) pageInfo.style.display = 'none';
+    }
+
+    function updateProgress() {
+      const answered = answers.filter(a => a !== null).length;
+      const pct = Math.round((answered / 35) * 100);
+      document.getElementById('progressFill').style.width = pct + '%';
+    }
+
+    // ============================
+    //  RESULT
+    // ============================
+    function showResult() {
+      const scores = {}, counts = {};
+      questions.forEach((q, i) => {
+        const g = q.group;
+        if (!scores[g]) { scores[g] = 0; counts[g] = 0; }
+        scores[g] += (answers[i] || 0);
+        counts[g]++;
+      });
+
+      const normalized = {};
+      Object.keys(scores).forEach(g => {
+        normalized[g] = Math.round((scores[g] / (counts[g] * 5)) * 100);
+      });
+
+      // --- SCIENTIFIC MODELS CALCULATION (Proper scoring matrix) ---
+      const a = answers; // shortcut, a[0..34]
+
+      // Hàm tính điểm cho một dimension từ danh sách [{ qi, w }]
+      // qi = chỉ số câu hỏi (0-based), w = trọng số (+1 thuận chiều, -1 nghịch chiều)
+      const scoreModel = (items) => {
+        let raw = 0, maxRaw = 0;
+        items.forEach(({ qi, w }) => {
+          const val = a[qi] || 0; // 1–5
+          if (w > 0) {
+            raw += val;
+            maxRaw += 5;
+          } else {
+            // Nghịch chiều: điểm cao đồng nghĩa với mức thấp của trait
+            raw += (6 - val);
+            maxRaw += 5;
+          }
+        });
+        return maxRaw === 0 ? 0 : Math.round((raw / maxRaw) * 100);
+      };
+
+      const getLv = (pct) => {
+        if (pct >= 70) return { text: 'Cao',        class: 'val-vhigh', pct };
+        if (pct >= 40) return { text: 'Trung bình',  class: 'val-med',   pct };
+        return              { text: 'Thấp',        class: 'val-low',   pct };
+      };
+
+      const riasecRaw = {
+        realistic:     scoreModel([{qi:12,w:1},{qi:13,w:1}]),
+        investigative: scoreModel([{qi:14,w:1},{qi:15,w:1},{qi:16,w:1},{qi:1,w:1},{qi:28,w:0.5},{qi:34,w:0.5}]),
+        artistic:      scoreModel([{qi:0,w:1},{qi:1,w:1},{qi:2,w:1},{qi:17,w:1},{qi:25,w:0.5},{qi:26,w:1},{qi:27,w:1},{qi:29,w:0.5},{qi:30,w:1}]),
+        social:        scoreModel([{qi:9,w:1},{qi:10,w:1},{qi:11,w:1},{qi:21,w:1},{qi:22,w:0.5},{qi:24,w:1},{qi:26,w:0.5},{qi:28,w:0.5},{qi:31,w:1},{qi:34,w:0.5}]),
+        enterprising:  scoreModel([{qi:3,w:1},{qi:4,w:1},{qi:5,w:1},{qi:18,w:1},{qi:22,w:0.5},{qi:25,w:0.5},{qi:29,w:0.5},{qi:32,w:1}]),
+        conventional:  scoreModel([{qi:6,w:1},{qi:7,w:1},{qi:8,w:1},{qi:19,w:1},{qi:20,w:1},{qi:23,w:1},{qi:33,w:1}])
+      };
+      const riasec = Object.fromEntries(Object.entries(riasecRaw).map(([k,v]) => [k, getLv(v)]));
+
+      const bigFiveRaw = {
+        openness:          scoreModel([{qi:0,w:1},{qi:1,w:1},{qi:2,w:1},{qi:15,w:1},{qi:16,w:1},{qi:17,w:1},{qi:25,w:1},{qi:27,w:1},{qi:30,w:1}]),
+        conscientiousness: scoreModel([{qi:6,w:1},{qi:7,w:1},{qi:8,w:1},{qi:29,w:1},{qi:33,w:1},{qi:23,w:1}]),
+        extraversion:      scoreModel([{qi:3,w:1},{qi:5,w:1},{qi:22,w:1},{qi:32,w:1},{qi:4,w:0.5},{qi:10,w:0.5}]),
+        agreeableness:     scoreModel([{qi:9,w:1},{qi:11,w:1},{qi:24,w:1},{qi:31,w:1},{qi:34,w:1},{qi:21,w:1}]),
+        neuroticism:       scoreModel([{qi:23,w:1}])
+      };
+      const bigFive = Object.fromEntries(Object.entries(bigFiveRaw).map(([k,v]) => [k, getLv(v)]));
+
+      const schwartzRaw = {
+        selfDirection: scoreModel([{qi:0,w:1},{qi:17,w:1},{qi:30,w:1},{qi:27,w:1},{qi:2,w:1}]),
+        stimulation:   scoreModel([{qi:1,w:1},{qi:25,w:1},{qi:16,w:1},{qi:26,w:1}]),
+        hedonism:      scoreModel([{qi:26,w:1},{qi:29,w:1},{qi:30,w:1}]),
+        achievement:   scoreModel([{qi:4,w:1},{qi:18,w:1},{qi:32,w:1},{qi:3,w:1}]),
+        power:         scoreModel([{qi:3,w:1},{qi:32,w:1},{qi:18,w:0.5},{qi:22,w:1}]),
+        security:      scoreModel([{qi:6,w:1},{qi:19,w:1},{qi:20,w:1},{qi:23,w:1},{qi:33,w:1}]),
+        conformity:    scoreModel([{qi:20,w:1},{qi:7,w:1},{qi:6,w:0.5},{qi:33,w:1}]),
+        tradition:     scoreModel([{qi:20,w:1},{qi:21,w:0.5}]),
+        benevolence:   scoreModel([{qi:9,w:1},{qi:24,w:1},{qi:31,w:1},{qi:26,w:0.5}]),
+        universalism:  scoreModel([{qi:11,w:1},{qi:21,w:1},{qi:28,w:1},{qi:34,w:1},{qi:10,w:1}])
+      };
+      const schwartz = Object.fromEntries(Object.entries(schwartzRaw).map(([k,v]) => [k, getLv(v)]));
+
+      const dimDesc = {
+        riasec: {
+          realistic:     ['Bạn ít thích làm việc tay chân hoặc vận hành máy móc.','Bạn thoải mái với một số công việc thực hành nhất định.','Bạn là người thực hành mạnh — thích xây dựng, vận hành và sửa chữa.'],
+          investigative: ['Bạn ít hứng thú với việc phân tích sâu hay nghiên cứu.','Bạn có tư duy phân tích ở mức vừa phải, thích hiểu bản chất vấn đề.','Bạn tư duy khoa học nổi bật — luôn đặt câu hỏi "tại sao" và "như thế nào".'],
+          artistic:      ['Bạn ít có thiên hướng nghệ thuật hoặc sáng tạo cá nhân.','Bạn có một phần năng khiếu sáng tạo, thích tạo ra những thứ độc đáo.','Bạn sống bằng sáng tạo — nghệ thuật và biểu đạt là cốt lõi con người bạn.'],
+          social:        ['Bạn thích làm việc độc lập hơn là tương tác và hỗ trợ người khác.','Bạn cân bằng giữa làm việc một mình và hỗ trợ cộng đồng.','Bạn sinh ra để phục vụ con người — đồng cảm và kết nối là sức mạnh cốt lõi.'],
+          enterprising:  ['Bạn ít hứng thú với lãnh đạo, kinh doanh hay thuyết phục.','Bạn có tinh thần kinh doanh vừa phải, thoải mái với các mục tiêu nhóm.','Bạn có thiên hướng doanh nhân mạnh mẽ — dẫn dắt, gây ảnh hưởng và tạo tác động.'],
+          conventional:  ['Bạn thích môi trường linh hoạt, ít quy tắc và thủ tục cứng nhắc.','Bạn cân bằng giữa nguyên tắc và linh hoạt trong công việc hằng ngày.','Bạn là người của hệ thống — chính xác, ngăn nắp và nhất quán cao độ.']
+        },
+        bigFive: {
+          openness:          ['Bạn thích sự quen thuộc hơn là liên tục thử nghiệm điều mới.','Bạn có trí tưởng tượng vừa phải — thoải mái với cả cái mới lẫn cái quen.','Bạn cực kỳ cởi mở — không ngừng học hỏi, sáng tạo và đam mê những điều chưa biết.'],
+          conscientiousness: ['Bạn làm việc theo cảm hứng hơn là kế hoạch, dễ bỏ dở giữa chừng.','Bạn khá có tổ chức — hoàn thành việc đúng hạn và theo dõi tiến độ tốt.','Bạn có kỷ luật xuất sắc — lên kế hoạch chi tiết, theo đuổi mục tiêu đến cùng.'],
+          extraversion:      ['Bạn là người hướng nội — nạp năng lượng khi ở một mình.','Bạn linh hoạt giữa hướng nội và ngoại, thích nghi theo từng bối cảnh.','Bạn cực kỳ hướng ngoại — trung tâm của mọi cuộc trò chuyện.'],
+          agreeableness:     ['Bạn thực dụng và thẳng thắn, đặt lý trị lên trên sự hòa giải.','Bạn có sự cân bằng tốt giữa đồng cảm và kiên định.','Bạn có trái tim rộng mở — luôn đặt cảm xúc người khác lên hàng đầu.'],
+          neuroticism:       ['Bạn rất bình tĩnh và ổn định cảm xúc trong hầu hết tình huống.','Bạn đôi khi cảm thấy áp lực nhưng có thể xử lý được.','Bạn dễ bị stress mạnh — cần kỹ năng quản lý cảm xúc tốt.']
+        },
+        schwartz: {
+          selfDirection: ['Bạn thoải mái theo hướng dẫn và ít cần tự chủ.','Bạn cân bằng giữa tự chủ và tuân theo định hướng chung.','Bạn đặt tự định hướng lên hàng đầu — luôn tự chủ trong hành động.'],
+          stimulation:   ['Bạn thích sự ổn định và ít tìm kiếm kích thích.','Bạn thích có đôi chút thử thách — đủ để thú vị nhưng không quá rủi ro.','Bạn sống để trải nghiệm — luôn cần những điều mới mẻ, phiêu lưu.'],
+          hedonism:      ['Bạn ít đặt nặng sự thoải mái hay đam mê cá nhân.','Bạn tìm kiếm sự thỏa mãn vừa phải — hưởng thụ cuộc sống hợp lý.','Bạn sống theo đam mê — cần công việc mang lại niềm vui sâu sắc.'],
+          achievement:   ['Bạn ít cần thành tích hay sự công nhận từ bên ngoài.','Bạn có động lực thành tích vừa phải — thích đạt mục tiêu.','Bạn cực kỳ hướng đến kết quả — không ngừng vượt giới hạn bản thân.'],
+          power:         ['Bạn ít hứng thú với địa vị xã hội hay gây ảnh hưởng.','Bạn có một số mong muốn về địa vị trong giới hạn nhất định.','Bạn mong muốn quyền lực và lãnh đạo — cần cảm giác kiểm soát.'],
+          security:      ['Bạn thoải mái với sự thay đổi và không cần nhiều ổn định.','Bạn cân bằng giữa nhu cầu ổn định và đón nhận thay đổi.','Bạn đặt an ninh lên hàng đầu — ổn định là nền tảng sống.'],
+          conformity:    ['Bạn có xu hướng tự do, ít tuân thủ quy tắc cứng nhắc.','Bạn cân bằng giữa tuân thủ và sáng tạo trong khuôn khổ.','Bạn rất tuân thủ — coi trọng kỷ luật và chuẩn mực.'],
+          tradition:     ['Bạn ít gắn bó với truyền thống, sẵn sàng thay đổi.','Bạn trân trọng di sản văn hóa trong khi vẫn mở lòng với cái mới.','Bạn rất trân trọng truyền thống — lịch sử là kim chỉ nam.'],
+          benevolence:   ['Bạn quan tâm đến lợi ích bản thân nhiều hơn.','Bạn quan tâm đến người thân và sẵn sàng giúp đỡ.','Bạn hết lòng vì người thân — sẵn sàng hy sinh vì người khác.'],
+          universalism:  ['Bạn ít quan tâm đến các vấn đề xã hội rộng lớn.','Bạn nhận thức được vấn đề toàn cầu và muốn đóng góp.','Bạn là người có tầm nhìn nhân loại — đấu tranh cho công bằng xã hội.']
+        }
+      };
+      const getDesc = (model, key, pct) => {
+        const arr = dimDesc[model][key];
+        const idx = pct >= 70 ? 2 : pct >= 40 ? 1 : 0;
+        return arr[idx];
+      };
+      const renderDimItem = (label, obj, model, key) => `
+        <li class="dim-item">
+          <div class="dim-item-top">
+            <span class="dim-label">${label}</span>
+            <span class="dim-badge ${obj.class}">${obj.text}</span>
+          </div>
+          <div class="dim-bar-track">
+            <div class="dim-bar-fill ${obj.class}" style="width:${obj.pct}%"></div>
+          </div>
+          <p class="dim-desc">${getDesc(model, key, obj.pct)}</p>
+        </li>`;
+
+      const theoryHtml = `
+        <div class="theory-box">
+          <div class="theory-title">Cơ sở lý thuyết & Mô hình khoa học</div>
+          <div class="theory-vertical-list">
+            <div class="theory-section">
+              <div class="theory-section-hdr"><span>RIASEC — Sở thích nghề nghiệp <small>(Holland, 1959)</small></span></div>
+              <ul class="dim-list">
+                ${renderDimItem('Realistic — Kỹ thuật / Thực hành', riasec.realistic, 'riasec', 'realistic')}
+                ${renderDimItem('Investigative — Nghiên cứu / Phân tích', riasec.investigative, 'riasec', 'investigative')}
+                ${renderDimItem('Artistic — Nghệ thuật / Sáng tạo', riasec.artistic, 'riasec', 'artistic')}
+                ${renderDimItem('Social — Xã hội / Hỗ trợ', riasec.social, 'riasec', 'social')}
+                ${renderDimItem('Enterprising — Kinh doanh / Lãnh đạo', riasec.enterprising, 'riasec', 'enterprising')}
+                ${renderDimItem('Conventional — Nề nếp / Tổ chức', riasec.conventional, 'riasec', 'conventional')}
+              </ul>
+            </div>
+            <div class="theory-section">
+              <div class="theory-section-hdr"><span>Big Five (OCEAN) — Tính cách cốt lõi <small>(Costa & McCrae)</small></span></div>
+              <ul class="dim-list">
+                ${renderDimItem('Openness — Cởi mở / Sáng tạo', bigFive.openness, 'bigFive', 'openness')}
+                ${renderDimItem('Conscientiousness — Tận tâm / Kỷ luật', bigFive.conscientiousness, 'bigFive', 'conscientiousness')}
+                ${renderDimItem('Extraversion — Hướng ngoại / Năng động', bigFive.extraversion, 'bigFive', 'extraversion')}
+                ${renderDimItem('Agreeableness — Đồng thuận / Nhân ái', bigFive.agreeableness, 'bigFive', 'agreeableness')}
+                ${renderDimItem('Neuroticism — Nhạy cảm / Bất ổn cảm xúc', bigFive.neuroticism, 'bigFive', 'neuroticism')}
+              </ul>
+            </div>
+            <div class="theory-section">
+              <div class="theory-section-hdr"><span>Giá trị Schwartz — Định hướng giá trị sống <small>(Schwartz, 2012)</small></span></div>
+              <ul class="dim-list">
+                ${renderDimItem('Self-Direction — Tự định hướng', schwartz.selfDirection, 'schwartz', 'selfDirection')}
+                ${renderDimItem('Stimulation — Tìm kiếm kích thích', schwartz.stimulation, 'schwartz', 'stimulation')}
+                ${renderDimItem('Hedonism — Khoái lạc / Đam mê', schwartz.hedonism, 'schwartz', 'hedonism')}
+                ${renderDimItem('Achievement — Thành tựu / Thành công', schwartz.achievement, 'schwartz', 'achievement')}
+                ${renderDimItem('Power — Quyền lực / Địa vị', schwartz.power, 'schwartz', 'power')}
+                ${renderDimItem('Security — An toàn / Ổn định', schwartz.security, 'schwartz', 'security')}
+                ${renderDimItem('Conformity — Tuân thủ / Kỷ cương', schwartz.conformity, 'schwartz', 'conformity')}
+                ${renderDimItem('Tradition — Truyền thống / Di sản', schwartz.tradition, 'schwartz', 'tradition')}
+                ${renderDimItem('Benevolence — Nhân từ / Phúc lợi người thân', schwartz.benevolence, 'schwartz', 'benevolence')}
+                ${renderDimItem('Universalism — Phổ quát / Công bằng xã hội', schwartz.universalism, 'schwartz', 'universalism')}
+              </ul>
+            </div>
+          </div>
+        </div>
+      `;
+
+      const sorted = Object.keys(normalized).sort((a, b) => normalized[b] - normalized[a]);
+      const profile = JSON.parse(localStorage.getItem('keyreer_profile') || '{}');
+      const quizResult = {
+        scores: normalized,
+        sorted: sorted,
+        topGroup: sorted[0],
+        secondGroup: sorted[1],
+        profile: profile,
+        groupDetails: Object.fromEntries(
+          sorted.map((g, idx) => [g, {
+            ...groupInfo[g],
+            pct: normalized[g],
+            rank: idx + 1,
+            fitLevel: idx === 0 ? 'Cao' : idx <= 2 ? 'Trung bình' : 'Thấp'
+          }])
+        )
+      };
+      localStorage.setItem('keyreer_result', JSON.stringify(quizResult));
+
+      const topGroup = sorted[0];
+      const topInfo = groupInfo[topGroup];
+      const topPct = normalized[topGroup];
+      const secondGroup = sorted[1];
+      const secondInfo = groupInfo[secondGroup];
+
+      const userContext = profile.role === 'Người đi làm' ? `kinh nghiệm làm việc tại vị trí <strong>${profile.position || 'của bạn'}</strong>` : 
+                          profile.role === 'Sinh viên' ? `kiến thức từ ngành <strong>${profile.major || 'bạn đang theo học'}</strong>` : 
+                          `những thế mạnh từ môn học <strong>${profile.subjects || 'yêu thích'}</strong>`;
+
+      let personalizedNarrative = `
+        <div class="personalized-box" style="background: #fff; border: 3px solid var(--text-black); padding: 25px; margin-bottom: 15px; border-radius: 12px; box-shadow: 6px 6px 0px 0px rgba(0,0,0,1);">
+          <h3 style="margin-bottom: 15px; font-weight: 900; color: var(--primary-pink);">PHÂN TÍCH CHUYÊN SÂU DÀNH CHO ${profile.name ? profile.name.toUpperCase() : 'BẠN'}</h3>
+          <p style="font-size: 1.1rem; line-height: 1.6; color: var(--text-black);">
+            Dựa trên ${userContext} cùng với kỹ năng <strong>"${profile.skills || 'tiềm năng hiện tại'}"</strong> và mối quan tâm dành cho <strong>"${profile.interests || 'nhiều lĩnh vực'}"</strong>, 
+            kết hợp với kết quả 35 chỉ số RIASEC, hệ thống nhận định bạn có thiên hướng <strong>${topInfo.name}</strong> nổi trội (chiếm ${Math.round(topPct)}%).
+          </p>
+          <div style="margin-top: 15px; padding-top: 15px; border-top: 1.5px dashed #ccc;">
+            <p><strong>Định hướng chiến lược:</strong> Sự kết hợp giữa nhóm <strong>${topInfo.name}</strong> (chủ đạo) và <strong>${secondInfo.name}</strong> (bổ trợ) tạo cho bạn một lợi thế độc nhất. 
+            Việc áp dụng góc nhìn của ${secondInfo.name.toLowerCase()} vào chuyên môn ${topInfo.name.toLowerCase()} sẽ là chìa khóa để bạn tạo ra đột phá trong sự nghiệp.</p>
+          </div>
+        </div>
+      `;
+
+      const insightBlocks = [
+        { label: 'Đặc điểm cá nhân', items: [profile.role === 'Người đi làm' ? `Tư duy thực tế từ công việc kết hợp with sự ${topInfo.traits[0].toLowerCase()}` : profile.role === 'Sinh viên' ? `Nền tảng học thuật kết hợp sự ${topInfo.traits[0].toLowerCase()}` : `${topInfo.traits[0]}`, topInfo.traits[1], `Mang đặc điểm phụ của nhóm ${secondInfo.name}: ${secondInfo.traits[0].toLowerCase()}`] },
+        { label: 'Thế mạnh cốt lõi', items: [topInfo.strengths[0], `Tận dụng lợi thế của nhóm ${secondInfo.name}: ${secondInfo.strengths[0].toLowerCase()}`, profile.experience || profile.tasks ? `Kinh nghiệm thực tiễn từ: ${profile.experience || profile.tasks}` : topInfo.strengths[1]] },
+        { label: 'Hạn chế cần lưu ý', items: [topInfo.weaknesses[0], secondInfo.weaknesses[0], topInfo.weaknesses[1] || "Cần cân bằng giữa cảm xúc và phân tích logic"] },
+        { label: 'Tiềm năng đột phá', items: [topInfo.potential[0], profile.interests ? `Mối quan tâm về "${profile.interests}" có thể mở ra hướng đi ngách độc đáo` : `Tích hợp kiến thức của nhóm ${secondInfo.name} để thăng tiến`, topInfo.potential[1] || "Trở thành người dẫn dắt chuyên môn", "Khả năng phát triển đa ngành"] }
+      ];
+
+      const palette = ["#2B313B", "#858D98", "#AFB3B6", "#D4D7D8"];
+      const insightHtml = insightBlocks.map((b, idx) => `
+        <div class="insight-block" style="background: ${palette[idx]}; border: none; color: ${idx >= 2 ? "#111" : "#fff"};">
+          <div class="insight-label" style="color: ${idx >= 2 ? "#2B313B" : "#fff"};">${b.label}</div>
+          <ul class="insight-list">
+            ${b.items.map(item => `<li style="color: ${idx >= 2 ? "#444" : "rgba(255,255,255,0.9)"};">${item}</li>`).join('')}
+          </ul>
+        </div>`).join('');
+
+      const jobChips = topInfo.jobs.map(j => `<span class="job-chip">${j}</span>`).join('');
+
+      document.getElementById('resultBody').innerHTML = `
+        ${personalizedNarrative}
+        <div class="insight-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-bottom: 20px;">
+          ${insightHtml}
+        </div>
+        <div class="result-narrative" style="margin-bottom: 40px; font-style: italic; border-left: 5px solid var(--primary-yellow); padding-left: 20px;">
+          ${topInfo.narrative}
+        </div>
+        <div class="jobs-section" style="margin-bottom: 36px;">
+          <div style="display: inline-block; font-family: var(--font-main); font-size: 1.5rem; font-weight: 900; text-transform: uppercase; color: var(--text-black); background: var(--primary-mint); border: 3px solid var(--text-black); padding: 8px 24px; box-shadow: 6px 6px 0px 0px rgba(0,0,0,1); margin-bottom: 30px;">Nghề Nghiệp Đề Xuất</div>
+          <div class="jobs-grid">${jobChips}</div>
+        </div>
+        ${theoryHtml}
+        <div class="summary-box" style="background: #fff; border: 3px solid var(--text-black); border-radius: 12px; padding: 30px; margin-top: 40px; margin-bottom: 40px; box-shadow: 10px 10px 0px 0px #B7A996;">
+          <h2 style="font-size: 1.4rem; font-weight: 900; text-transform: uppercase; margin-bottom: 25px; border-bottom: 3px solid var(--text-black); padding-bottom: 12px;">TỔNG HỢP & KHUYẾN NGHỊ</h2>
+          <div class="rec-section" style="margin-bottom: 25px;"><h3 style="font-size: 1rem; font-weight: 900; color: #616F84; margin-bottom: 10px;">📊 Điểm nhất quán giữa 3 mô hình</h3><p style="font-size: 0.95rem; line-height: 1.6; color: #444;">${getConsistency(riasecRaw, bigFiveRaw, schwartzRaw)}</p></div>
+          <div class="rec-section" style="margin-bottom: 25px;"><h3 style="font-size: 1rem; font-weight: 900; color: #616F84; margin-bottom: 10px;">🏢 Môi trường làm việc phù hợp nhất</h3><p style="font-size: 0.95rem; line-height: 1.6; color: #444;">${getEnvironment(riasecRaw, bigFiveRaw, schwartzRaw)}</p></div>
+          <div class="rec-section"><h3 style="font-size: 1rem; font-weight: 900; color: #616F84; margin-bottom: 10px;">🚀 Điểm cần phát triển & Lưu ý</h3><p style="font-size: 0.95rem; line-height: 1.6; color: #444;">${getDevelopment(riasecRaw, bigFiveRaw, schwartzRaw)}</p></div>
+        </div>
+        <div class="result-actions">
+          <button class="btn btn-ghost" onclick="window.location.href='index.html'">Trang chủ</button>
+          <button class="btn btn-outline" onclick="restart()">Làm lại</button>
+          <button class="btn btn-solid" onclick="window.location.href='step3.html'">Khám phá nghề nghiệp</button>
+        </div>
+      `;
+
+      function getConsistency(r, b, s) {
+        let msg = "";
+        if (r.artistic > 60 && b.openness > 60) msg += "Sự kết hợp giữa tư duy nghệ thuật (RIASEC) và sự cởi mở (Big Five) cho thấy bạn có khả năng sáng tạo vượt trội. ";
+        if (r.investigative > 60 && s.selfDirection > 60) msg += "Thiên hướng nghiên cứu đi kèm giá trị tự định hướng cao minh chứng cho khả năng làm việc độc lập và đào sâu vấn đề một cách tự chủ. ";
+        if (r.social > 60 && b.agreeableness > 60) msg += "Sự đồng nhất giữa sở thích xã hội và tính cách hòa nhã khẳng định thế mạnh của bạn trong việc xây dựng niềm tin và hỗ trợ con người. ";
+        if (r.enterprising > 60 && s.power > 60) msg += "Khát vọng lãnh đạo và giá trị quyền lực cho thấy bạn là người có định hướng thành công xã hội và tầm ảnh hưởng rất mạnh mẽ. ";
+        if (r.conventional > 60 && b.conscientiousness > 60) msg += "Tính kỷ luật cao kết hợp với sở thích làm việc có hệ thống giúp bạn trở thành chuyên gia trong việc duy trì trật tự và độ chính xác. ";
+        return msg || "Kết quả cho thấy bạn là một cá nhân đa năng với sự cân bằng giữa nhiều khía cạnh khác nhau.";
+      }
+      function getEnvironment(r, b, s) {
+        if (r.enterprising > 65 || s.achievement > 65) return "Môi trường năng động, có tính cạnh tranh cao, tốc độ thay đổi nhanh và đề cao thành tích cá nhân rõ rệt.";
+        if (r.social > 65 || b.agreeableness > 65) return "Môi trường mang tính nhân văn, đề cao sự hợp tác, hỗ trợ lẫn nhau và có mục tiêu đóng góp tích cực cho cộng đồng.";
+        if (r.investigative > 65 || r.conventional > 65) return "Môi trường chuyên nghiệp, có quy trình rõ ràng, yên tĩnh để tập trung sâu và yêu cầu độ chính xác cao về dữ liệu/kỹ thuật.";
+        if (r.artistic > 65 || b.openness > 65) return "Môi trường tự do sáng tạo, ít quy tắc gò bó, cho phép thử nghiệm cái mới và thể hiện bản sắc cá nhân.";
+        return "Môi trường làm việc linh hoạt, có sự kết hợp giữa giao tiếp và xử lý công việc chuyên môn.";
+      }
+      function getDevelopment(r, b, s) {
+        let items = [];
+        if (b.conscientiousness < 40) items.push("Cần rèn luyện tính kỷ luật, quản lý thời gian và cam kết hoàn thành mục tiêu đến cùng.");
+        if (r.artistic > 70 && r.conventional < 30) items.push("Cần lưu ý việc đưa các ý tưởng sáng tạo vào thực tế thông qua các quy trình có hệ thống.");
+        if (b.neuroticism > 60) items.push("Cần học kỹ năng quản lý cảm xúc và stress.");
+        if (items.length === 0) return "Hãy phát huy các thế mạnh cốt lõi và giữ vững tinh thần học hỏi.";
+        return "• " + items.join("<br>• ");
+      }
+
+      const card = document.querySelector('.card');
+      card.style.transition = 'opacity 0.3s ease';
+      card.style.opacity = '0';
+      setTimeout(() => {
+        document.getElementById('questionArea').style.display = 'none';
+        document.getElementById('quizFooter').style.display = 'none';
+        document.getElementById('hdrBlock').style.display = 'none';
+        document.getElementById('progressShell').style.display = 'none';
+        document.getElementById('resultScreen').style.display = 'block';
+        card.style.opacity = '1';
+      }, 300);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function restart() {
+      answers = new Array(35).fill(null);
+      const card = document.querySelector('.card');
+      card.style.transition = 'opacity 0.3s ease';
+      card.style.opacity = '0';
+      setTimeout(() => {
+        document.getElementById('questionArea').style.display = '';
+        document.getElementById('quizFooter').style.display = '';
+        document.getElementById('hdrBlock').style.display = '';
+        document.getElementById('progressShell').style.display = '';
+        document.getElementById('resultScreen').style.display = 'none';
+        card.style.opacity = '1';
+        renderPage();
+      }, 300);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2800);
+    }
+    renderPage();
+  </script>
+</body>
+</html>
